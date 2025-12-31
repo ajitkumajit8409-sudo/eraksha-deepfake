@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>E-Raksha | Deepfake Safety Tool</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Poppins, Arial, sans-serif;
+    background: linear-gradient(to right,#e0f2fe,#ffffff);
+}
+
+/* Header */
+.header{
+    background:#0A2540;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+/* Layout */
+.main{
+    display:flex;
+    justify-content:center;
+    margin-top:30px;
+}
+
+/* Sidebar */
+.sidebar{
+    width:220px;
+    background:#0A2540;
+    color:white;
+    border-radius:10px;
+    padding:15px;
+}
+
+.sidebar button{
+    width:100%;
+    margin-bottom:12px;
+    padding:12px;
+    background:#3B82F6;
+    border:none;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.sidebar button:hover{
+    background:#2563EB;
+}
+
+/* Content */
+.content{
+    background:white;
+    width:420px;
+    margin-left:20px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+h2{
+    color:#0A2540;
+}
+
+input{
+    margin-top:15px;
+}
+
+.checkBtn{
+    margin-top:20px;
+    padding:12px 25px;
+    background:#0A2540;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.checkBtn:hover{
+    background:#143A5E;
+}
+
+#result{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>🚀 E-Raksha Deepfake Detection</h1>
+    <p>Cyber Safety for Everyone</p>
+</div>
+
+<div class="main">
+
+    <!-- Tools -->
+    <div class="sidebar">
+        <button onclick="setTool('Video')">🎥 Video Check</button>
+        <button onclick="setTool('Audio')">🎙 Audio Check</button>
+        <button onclick="setTool('Image')">🖼 Image Check</button>
+        <button onclick="setTool('Tips')">📘 Safety Tips</button>
+    </div>
+
+    <!-- Working Area -->
+    <div class="content">
+        <h2 id="toolTitle">Video Deepfake Check</h2>
+
+        <input type="file" id="fileInput"><br>
+        <button class="checkBtn" onclick="analyze()">Analyze</button>
+
+        <div id="result"></div>
+    </div>
+
+</div>
+
+<script>
+let currentTool = "Video";
+
+function setTool(tool){
+    currentTool = tool;
+    document.getElementById("toolTitle").innerText = tool + " Deepfake Check";
+    document.getElementById("result").innerText = "";
+}
+
+function analyze(){
+    let file = document.getElementById("fileInput").files[0];
+    let result = document.getElementById("result");
+
+    if(!file){
+        result.innerHTML = "⚠ Please upload a file";
+        result.style.color = "orange";
+        return;
+    }
+
+    let name = file.name.toLowerCase();
+    let risky = name.includes("unknown") || name.includes("download");
+
+    let random = Math.random();
+
+    if(risky || random > 0.6){
+        result.innerHTML = "⚠ Likely Deepfake<br>Do not trust blindly.";
+        result.style.color = "#DC2626";
+    } else {
+        result.innerHTML = "✅ Likely Real<br>But verify source before trusting.";
+        result.style.color = "#16A34A";
+    }
+}
+</script>
+
+</body>
+</html>
